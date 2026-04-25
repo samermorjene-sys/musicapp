@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block title %}Accueil - MusicApp{% endblock %}
+
+{% block content %}
+<!-- Hero greeting -->
+<div class="mb-4">
+    <h1 class="section-title" style="font-size:2rem;">
+        Bonjour, {{ user.first_name|default:user.username }} 👋
+    </h1>
+    <p style="color:#b3b3b3;">Découvrez les dernières nouveautés musicales</p>
+</div>
+
+<!-- Search bar -->
+<form method="get" class="search-bar mb-4">
+    <div class="input-group" style="max-width:500px;">
+        <span class="input-group-text" style="background:#2a2a2a;border:none;color:#888;border-radius:50px 0 0 50px;">
+            <i class="bi bi-search"></i>
+        </span>
+        <input type="text" name="q" class="form-control" placeholder="Rechercher une chanson, artiste..."
+               value="{{ search_query }}" style="border-radius:0;border-left:none;">
+        <button class="btn btn-spotify" type="submit" style="border-radius:0 50px 50px 0;">Chercher</button>
+    </div>
+</form>
+
+<!-- Genre Filter Pills -->
+<div class="mb-4 d-flex flex-wrap gap-2">
+    <a href="{% url 'home' %}" class="genre-pill {% if not selected_genre %}active{% endif %}">Tout</a>
+    {% for value, label in genres %}
+    <a href="?genre={{ value }}" class="genre-pill {% if selected_genre == value %}active{% endif %}">{{ label }}</a>
+    {% endfor %}
+</div>
+
+<!-- Nouveautés Section -->
+{% if not search_query and not selected_genre %}
+<div class="mb-5">
+    <h2 class="section-title" style="font-size:1.3rem;"><i class="bi bi-fire text-warning me-2"></i>Nouveautés récentes</h2>
+    <div class="row g-3">
+        {% for song in recent_songs %}
+        <div class="col-6 col-md-4 col-lg-2">
+            <a href="{% url 'song_detail' song.pk %}" class="text-decoration-none">
+                <div class="music-card">
+                    {% if song.cover %}
+                    <img src="{{ song.cover.url }}" class="card-cover" alt="{{ song.titre }}">
+                    {% else %}
+                    <div class="cover-placeholder">🎵</div>
+                    {% endif %}
+                    <div class="card-title">{{ song.titre }}</div>
+                    <div class="card-sub">{{ song.artiste.nom }}</div>
+                    <span class="genre-badge mt-2 d-inline-block">{{ song.get_genre_display }}</span>
+                </div>
+            </a>
+        </div>
+        {% empty %}
+        <div class="col-12"><p style="color:#b3b3b3;">Aucune chanson pour le moment.</p></div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- All Songs / Search Results -->
+<div>
+    <h2 class="section-title" style="font-size:1.3rem;">
+        {% if search_query %}<i class="bi bi-search me-2"></i>Résultats pour "{{ search_query }}"
+        {% elif selected_genre %}<i class="bi bi-filter me-2"></i>Genre : {{ selected_genre|title }}
+        {% else %}<i class="bi bi-music-note-list me-2"></i>Toutes les chansons{% endif %}
+        <span class="section-subtitle ms-2">{{ songs|length }} chanson(s)</span>
+    </h2>
+    <div class="row g-3">
+        {% for song in songs %}
+        <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+            <a href="{% url 'song_detail' song.pk %}" class="text-decoration-none">
+                <div class="music-card">
+                    {% if song.cover %}
+                    <img src="{{ song.cover.url }}" class="card-cover" alt="{{ song.titre }}">
+                    {% else %}
+                    <div class="cover-placeholder">🎵</div>
+                    {% endif %}
+                    <div class="card-title">{{ song.titre }}</div>
+                    <div class="card-sub">{{ song.artiste.nom }}</div>
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+                        <span class="genre-badge">{{ song.get_genre_display }}</span>
+                        <small style="color:#888;">{{ song.duree_formatee }}</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div style="text-align:center;padding:60px;color:#b3b3b3;">
+                <div style="font-size:3rem;margin-bottom:12px;">🎵</div>
+                <p>Aucun résultat trouvé.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

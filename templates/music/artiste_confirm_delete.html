@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Supprimer l'artiste - MusicApp{% endblock %}
+
+{% block content %}
+<div style="max-width:500px;margin:0 auto;text-align:center;padding-top:60px;">
+    <div style="font-size:4rem;margin-bottom:20px;">🗑️</div>
+    <h2 style="color:#fff;font-weight:700;margin-bottom:12px;">Supprimer cet artiste ?</h2>
+    <p style="color:#b3b3b3;margin-bottom:8px;">Vous êtes sur le point de supprimer :</p>
+    <div style="background:#181818;border-radius:12px;padding:20px;margin-bottom:16px;">
+        {% if artiste.photo %}
+        <img src="{{ artiste.photo.url }}" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin-bottom:12px;">
+        {% else %}
+        <div style="font-size:3rem;margin-bottom:8px;">🎤</div>
+        {% endif %}
+        <div style="font-size:1.2rem;font-weight:700;color:#fff;">{{ artiste.nom }}</div>
+        <div style="color:#b3b3b3;">{{ artiste.songs.count }} chanson(s) liée(s)</div>
+    </div>
+    {% if artiste.songs.count > 0 %}
+    <div style="background:rgba(255,87,34,.1);border:1px solid rgba(255,87,34,.3);border-radius:8px;padding:12px;margin-bottom:20px;">
+        <p style="color:#ff7043;margin:0;font-size:.9rem;">
+            <i class="bi bi-exclamation-triangle me-1"></i>
+            Attention : toutes les chansons de cet artiste seront également supprimées !
+        </p>
+    </div>
+    {% endif %}
+    <p style="color:#ff6b6b;font-size:.9rem;margin-bottom:28px;">
+        <i class="bi bi-exclamation-triangle me-1"></i>Cette action est irréversible.
+    </p>
+    <form method="post" class="d-flex gap-3 justify-content-center">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger px-4 rounded-pill">
+            <i class="bi bi-trash me-1"></i> Oui, supprimer
+        </button>
+        <a href="{% url 'admin_artistes_list' %}" class="btn btn-outline-secondary px-4 rounded-pill">Annuler</a>
+    </form>
+</div>
+{% endblock %}

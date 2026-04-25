@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}Gérer Chansons - Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="section-title mb-0"><i class="bi bi-music-note-beamed me-2"></i>Gérer les Chansons</h1>
+    <a href="{% url 'song_add' %}" class="btn btn-spotify">
+        <i class="bi bi-plus-lg me-1"></i> Ajouter une chanson
+    </a>
+</div>
+
+<!-- Search -->
+<form method="get" class="mb-4">
+    <div class="input-group search-bar" style="max-width:400px;">
+        <span class="input-group-text" style="background:#2a2a2a;border:none;color:#888;border-radius:50px 0 0 50px;">
+            <i class="bi bi-search"></i>
+        </span>
+        <input type="text" name="q" class="form-control" placeholder="Rechercher..."
+               value="{{ search_query }}" style="border-radius:0;border-left:none;">
+        <button class="btn btn-spotify" type="submit" style="border-radius:0 50px 50px 0;">OK</button>
+        {% if search_query %}
+        <a href="{% url 'admin_songs_list' %}" class="btn btn-outline-secondary ms-2 rounded-pill">✕</a>
+        {% endif %}
+    </div>
+</form>
+
+<!-- Songs Table -->
+<div style="background:#181818;border-radius:12px;overflow:hidden;">
+    <table class="table dark-table mb-0">
+        <thead>
+            <tr>
+                <th>Couverture</th>
+                <th>Titre</th>
+                <th>Artiste</th>
+                <th>Genre</th>
+                <th>Durée</th>
+                <th>Année</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for song in songs %}
+            <tr>
+                <td>
+                    {% if song.cover %}
+                    <img src="{{ song.cover.url }}" style="width:45px;height:45px;border-radius:6px;object-fit:cover;">
+                    {% else %}
+                    <div style="width:45px;height:45px;background:#282828;border-radius:6px;display:flex;align-items:center;justify-content:center;">🎵</div>
+                    {% endif %}
+                </td>
+                <td style="font-weight:600;">{{ song.titre }}</td>
+                <td style="color:#b3b3b3;">{{ song.artiste.nom }}</td>
+                <td><span class="genre-badge">{{ song.get_genre_display }}</span></td>
+                <td style="color:#b3b3b3;">{{ song.duree_formatee }}</td>
+                <td style="color:#b3b3b3;">{{ song.annee_sortie|default:"-" }}</td>
+                <td>
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'song_detail' song.pk %}" class="btn btn-sm btn-outline-secondary rounded-pill" title="Voir">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <a href="{% url 'song_edit' song.pk %}" class="btn btn-sm btn-outline-warning rounded-pill" title="Modifier">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="{% url 'song_delete' song.pk %}" class="btn btn-sm btn-outline-danger rounded-pill" title="Supprimer">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="text-center py-5" style="color:#b3b3b3;">
+                    Aucune chanson. <a href="{% url 'song_add' %}" style="color:var(--spotify-green);">Ajouter la première</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<div class="mt-2" style="color:#b3b3b3;font-size:.85rem;">{{ songs|length }} chanson(s) au total</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} - MusicApp{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{% url 'admin_songs_list' %}" style="color:#b3b3b3;text-decoration:none;font-size:.9rem;">
+        <i class="bi bi-arrow-left me-1"></i> Retour à la liste
+    </a>
+</div>
+
+<div style="max-width:700px;">
+    <h1 class="section-title"><i class="bi bi-music-note-beamed me-2"></i>{{ title }}</h1>
+
+    <div style="background:#181818;border-radius:12px;padding:32px;">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="row g-3">
+                <div class="col-12">
+                    <label class="form-label">Titre *</label>
+                    {{ form.titre }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Artiste *</label>
+                    {{ form.artiste }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Genre *</label>
+                    {{ form.genre }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Durée (secondes)</label>
+                    {{ form.duree }}
+                    <div class="form-text" style="color:#888;">Ex: 210 = 3 min 30 sec</div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Année de sortie</label>
+                    {{ form.annee_sortie }}
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Couverture (image)</label>
+                    {% if song and song.cover %}
+                    <div class="mb-2">
+                        <img src="{{ song.cover.url }}" style="width:80px;height:80px;border-radius:8px;object-fit:cover;">
+                        <small style="color:#888;margin-left:10px;">Couverture actuelle</small>
+                    </div>
+                    {% endif %}
+                    {{ form.cover }}
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Description</label>
+                    {{ form.description }}
+                </div>
+            </div>
+
+            <!-- Errors -->
+            {% if form.errors %}
+            <div class="alert alert-danger mt-3" style="background:rgba(220,53,69,.15);border:1px solid rgba(220,53,69,.3);color:#ff6b6b;border-radius:8px;">
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}<div><i class="bi bi-exclamation-triangle me-1"></i>{{ field }} : {{ error }}</div>{% endfor %}
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="d-flex gap-3 mt-4">
+                <button type="submit" class="btn btn-spotify px-4">
+                    <i class="bi bi-check-lg me-1"></i>
+                    {% if song %}Enregistrer les modifications{% else %}Ajouter la chanson{% endif %}
+                </button>
+                <a href="{% url 'admin_songs_list' %}" class="btn btn-outline-secondary rounded-pill px-4">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

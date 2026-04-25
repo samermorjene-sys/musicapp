@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}{{ artiste.nom }} - MusicApp{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{% url 'artistes_list' %}" style="color:#b3b3b3;text-decoration:none;font-size:.9rem;">
+        <i class="bi bi-arrow-left me-1"></i> Retour aux artistes
+    </a>
+</div>
+
+<!-- Artist Header -->
+<div class="row g-4 mb-5">
+    <div class="col-md-3 text-center">
+        {% if artiste.photo %}
+        <img src="{{ artiste.photo.url }}" alt="{{ artiste.nom }}"
+             style="width:200px;height:200px;border-radius:50%;object-fit:cover;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+        {% else %}
+        <div style="width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg,#1db954,#0f7a35);display:inline-flex;align-items:center;justify-content:center;font-size:5rem;box-shadow:0 20px 60px rgba(0,0,0,.6);">🎤</div>
+        {% endif %}
+    </div>
+    <div class="col-md-9 d-flex flex-column justify-content-end">
+        <p style="color:#b3b3b3;font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;">Artiste</p>
+        <h1 style="font-size:3rem;font-weight:800;color:#fff;margin-bottom:8px;">{{ artiste.nom }}</h1>
+        <div class="d-flex gap-3 flex-wrap" style="color:#b3b3b3;font-size:.9rem;">
+            {% if artiste.pays %}<span><i class="bi bi-geo-alt me-1"></i>{{ artiste.pays }}</span>{% endif %}
+            {% if artiste.date_naissance %}<span><i class="bi bi-calendar me-1"></i>{{ artiste.date_naissance|date:"d M Y" }}</span>{% endif %}
+            <span><i class="bi bi-music-note me-1"></i>{{ songs.count }} chanson(s)</span>
+        </div>
+        {% if artiste.biographie %}
+        <p style="color:#b3b3b3;margin-top:16px;max-width:600px;">{{ artiste.biographie|truncatechars:300 }}</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Songs by this artist -->
+<h2 class="section-title" style="font-size:1.3rem;border-bottom:1px solid #282828;padding-bottom:12px;">
+    <i class="bi bi-music-note-list me-2"></i>Discographie
+</h2>
+
+{% if songs %}
+<table class="table dark-table">
+    <thead>
+        <tr>
+            <th style="width:50px;">#</th>
+            <th>Titre</th>
+            <th>Genre</th>
+            <th>Durée</th>
+            <th>Année</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for song in songs %}
+        <tr>
+            <td style="color:#b3b3b3;">{{ forloop.counter }}</td>
+            <td>
+                <a href="{% url 'song_detail' song.pk %}" class="text-decoration-none" style="color:#fff;">
+                    <div class="d-flex align-items-center gap-3">
+                        {% if song.cover %}
+                        <img src="{{ song.cover.url }}" style="width:40px;height:40px;border-radius:4px;object-fit:cover;">
+                        {% else %}
+                        <div style="width:40px;height:40px;background:#282828;border-radius:4px;display:flex;align-items:center;justify-content:center;">🎵</div>
+                        {% endif %}
+                        <span>{{ song.titre }}</span>
+                    </div>
+                </a>
+            </td>
+            <td><span class="genre-badge">{{ song.get_genre_display }}</span></td>
+            <td style="color:#b3b3b3;">{{ song.duree_formatee }}</td>
+            <td style="color:#b3b3b3;">{{ song.annee_sortie|default:"-" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="text-center py-5" style="color:#b3b3b3;">
+    <p>Cet artiste n'a pas encore de chansons.</p>
+</div>
+{% endif %}
+{% endblock %}

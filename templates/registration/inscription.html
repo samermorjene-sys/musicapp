@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block auth_content %}
+<div style="min-height:100vh; background: linear-gradient(135deg, #121212 0%, #1a1a2e 100%); display:flex; align-items:center; justify-content:center; padding:40px 20px;">
+    <div style="width:100%; max-width:480px;">
+        <div class="text-center mb-4">
+            <div style="width:64px;height:64px;background:var(--spotify-green);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:16px;">🎵</div>
+            <h2 style="color:#fff;font-weight:800;font-size:1.8rem;">Créer un compte</h2>
+            <p style="color:#b3b3b3;">Rejoignez MusicApp gratuitement</p>
+        </div>
+
+        <div style="background:#121212;border-radius:12px;padding:32px;border:1px solid #282828;">
+            <form method="post">
+                {% csrf_token %}
+                <div class="row g-3">
+                    <div class="col-6">
+                        <label class="form-label">Prénom</label>
+                        {{ form.first_name }}
+                        {% if form.first_name.errors %}<div class="text-danger" style="font-size:.8rem;">{{ form.first_name.errors.0 }}</div>{% endif %}
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">Nom</label>
+                        {{ form.last_name }}
+                        {% if form.last_name.errors %}<div class="text-danger" style="font-size:.8rem;">{{ form.last_name.errors.0 }}</div>{% endif %}
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Email</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}<div class="text-danger" style="font-size:.8rem;">{{ form.email.errors.0 }}</div>{% endif %}
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Nom d'utilisateur</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}<div class="text-danger" style="font-size:.8rem;">{{ form.username.errors.0 }}</div>{% endif %}
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">Mot de passe</label>
+                        <input type="password" name="password1" class="form-control" 
+                             placeholder="Mot de passe" required>
+                        {% if form.password1.errors %}<div class="text-danger" style="font-size:.8rem;">{{ form.password1.errors.0 }}</div>{% endif %}
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">Confirmer</label>
+                        <input type="password" name="password2" class="form-control" 
+                        placeholder="Confirmer le mot de passe" required>
+                        {% if form.password2.errors %}<div class="text-danger" style="font-size:.8rem;">{{ form.password2.errors.0 }}</div>{% endif %}
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-spotify w-100 py-2 mt-4" style="font-size:1rem;">
+                    Créer mon compte
+                </button>
+            </form>
+            <hr style="border-color:#282828;margin:24px 0;">
+            <p class="text-center mb-0" style="color:#b3b3b3;font-size:.9rem;">
+                Déjà un compte ?
+                <a href="{% url 'login' %}" style="color:var(--spotify-green);font-weight:600;text-decoration:none;">Se connecter</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

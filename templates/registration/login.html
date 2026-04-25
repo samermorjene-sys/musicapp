@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block auth_content %}
+<div style="min-height:100vh; background: linear-gradient(135deg, #121212 0%, #1a1a2e 100%); display:flex; align-items:center; justify-content:center;">
+    <div style="width:100%; max-width:420px; padding: 20px;">
+        <!-- Logo -->
+        <div class="text-center mb-4">
+            <div style="width:64px;height:64px;background:var(--spotify-green);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:16px;">🎵</div>
+            <h2 style="color:#fff;font-weight:800;font-size:1.8rem;">Se connecter à MusicApp</h2>
+        </div>
+
+        <!-- Messages -->
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-danger border-0 rounded-3 mb-3" style="background:rgba(220,53,69,.15);color:#ff6b6b;">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+
+        <!-- Form -->
+        <div style="background:#121212;border-radius:12px;padding:32px;border:1px solid #282828;">
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Nom d'utilisateur</label>
+                    <input type="text" name="username" class="form-control" placeholder="Votre nom d'utilisateur" required autofocus>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Mot de passe</label>
+                    <input type="password" name="password" class="form-control" placeholder="Votre mot de passe" required>
+                </div>
+                <button type="submit" class="btn btn-spotify w-100 py-2" style="font-size:1rem;">
+                    Se connecter
+                </button>
+            </form>
+
+            <hr style="border-color:#282828;margin:24px 0;">
+            <p class="text-center mb-0" style="color:#b3b3b3;font-size:.9rem;">
+                Vous n'avez pas de compte ?
+                <a href="{% url 'inscription' %}" style="color:var(--spotify-green);font-weight:600;text-decoration:none;">S'inscrire</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

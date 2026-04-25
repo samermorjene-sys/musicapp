@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Gérer Artistes - Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="section-title mb-0"><i class="bi bi-person-lines-fill me-2"></i>Gérer les Artistes</h1>
+    <a href="{% url 'artiste_add' %}" class="btn btn-spotify">
+        <i class="bi bi-plus-lg me-1"></i> Ajouter un artiste
+    </a>
+</div>
+
+<!-- Search -->
+<form method="get" class="mb-4">
+    <div class="input-group search-bar" style="max-width:400px;">
+        <span class="input-group-text" style="background:#2a2a2a;border:none;color:#888;border-radius:50px 0 0 50px;">
+            <i class="bi bi-search"></i>
+        </span>
+        <input type="text" name="q" class="form-control" placeholder="Rechercher..."
+               value="{{ search_query }}" style="border-radius:0;border-left:none;">
+        <button class="btn btn-spotify" type="submit" style="border-radius:0 50px 50px 0;">OK</button>
+        {% if search_query %}
+        <a href="{% url 'admin_artistes_list' %}" class="btn btn-outline-secondary ms-2 rounded-pill">✕</a>
+        {% endif %}
+    </div>
+</form>
+
+<!-- Artists Cards Grid -->
+<div class="row g-3">
+    {% for artiste in artistes %}
+    <div class="col-md-6 col-lg-4">
+        <div class="music-card d-flex align-items-center gap-3" style="border-radius:12px;">
+            {% if artiste.photo %}
+            <img src="{{ artiste.photo.url }}" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+            {% else %}
+            <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#1db954,#0f7a35);display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;">🎤</div>
+            {% endif %}
+            <div style="flex:1;min-width:0;">
+                <div style="font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ artiste.nom }}</div>
+                <div style="color:#b3b3b3;font-size:.83rem;">
+                    {{ artiste.pays|default:"" }}{% if artiste.pays %} · {% endif %}{{ artiste.songs.count }} chanson(s)
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                    <a href="{% url 'artiste_detail' artiste.pk %}" class="btn btn-sm btn-outline-secondary rounded-pill" title="Voir"><i class="bi bi-eye"></i></a>
+                    <a href="{% url 'artiste_edit' artiste.pk %}" class="btn btn-sm btn-outline-warning rounded-pill" title="Modifier"><i class="bi bi-pencil"></i></a>
+                    <a href="{% url 'artiste_delete' artiste.pk %}" class="btn btn-sm btn-outline-danger rounded-pill" title="Supprimer"><i class="bi bi-trash"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5" style="color:#b3b3b3;">
+        Aucun artiste. <a href="{% url 'artiste_add' %}" style="color:var(--spotify-green);">Ajouter le premier</a>
+    </div>
+    {% endfor %}
+</div>
+<div class="mt-2" style="color:#b3b3b3;font-size:.85rem;">{{ artistes|length }} artiste(s) au total</div>
+{% endblock %}

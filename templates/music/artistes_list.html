@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Artistes - MusicApp{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="section-title mb-0"><i class="bi bi-person-bounding-box me-2"></i>Artistes</h1>
+</div>
+
+<!-- Search -->
+<form method="get" class="mb-4">
+    <div class="input-group search-bar" style="max-width:400px;">
+        <span class="input-group-text" style="background:#2a2a2a;border:none;color:#888;border-radius:50px 0 0 50px;">
+            <i class="bi bi-search"></i>
+        </span>
+        <input type="text" name="q" class="form-control" placeholder="Rechercher un artiste..."
+               value="{{ search_query }}" style="border-radius:0;border-left:none;">
+        <button class="btn btn-spotify" type="submit" style="border-radius:0 50px 50px 0;">OK</button>
+        {% if search_query %}
+        <a href="{% url 'artistes_list' %}" class="btn btn-outline-secondary ms-2 rounded-pill">✕</a>
+        {% endif %}
+    </div>
+</form>
+
+<!-- Artists Grid -->
+<div class="row g-3">
+    {% for artiste in artistes %}
+    <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+        <a href="{% url 'artiste_detail' artiste.pk %}" class="text-decoration-none">
+            <div class="music-card text-center">
+                {% if artiste.photo %}
+                <img src="{{ artiste.photo.url }}" alt="{{ artiste.nom }}"
+                     style="width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;margin-bottom:12px;">
+                {% else %}
+                <div style="width:100%;aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,#1db954,#0f7a35);display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin-bottom:12px;">🎤</div>
+                {% endif %}
+                <div class="card-title">{{ artiste.nom }}</div>
+                <div class="card-sub">
+                    {{ artiste.pays|default:"" }}
+                    {% if artiste.pays and artiste.songs.count %} · {% endif %}
+                    {{ artiste.songs.count }} chanson(s)
+                </div>
+            </div>
+        </a>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5" style="color:#b3b3b3;">
+        <div style="font-size:3rem;margin-bottom:12px;">🎤</div>
+        <p>Aucun artiste trouvé.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

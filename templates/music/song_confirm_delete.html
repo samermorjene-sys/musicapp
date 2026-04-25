@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Supprimer la chanson - MusicApp{% endblock %}
+
+{% block content %}
+<div style="max-width:500px;margin:0 auto;text-align:center;padding-top:60px;">
+    <div style="font-size:4rem;margin-bottom:20px;">🗑️</div>
+    <h2 style="color:#fff;font-weight:700;margin-bottom:12px;">Supprimer cette chanson ?</h2>
+    <p style="color:#b3b3b3;margin-bottom:8px;">Vous êtes sur le point de supprimer :</p>
+    <div style="background:#181818;border-radius:12px;padding:20px;margin-bottom:28px;">
+        <div style="font-size:1.2rem;font-weight:700;color:#fff;">{{ song.titre }}</div>
+        <div style="color:#b3b3b3;">{{ song.artiste.nom }} · {{ song.get_genre_display }}</div>
+    </div>
+    <p style="color:#ff6b6b;font-size:.9rem;margin-bottom:28px;">
+        <i class="bi bi-exclamation-triangle me-1"></i>Cette action est irréversible.
+    </p>
+    <form method="post" class="d-flex gap-3 justify-content-center">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger px-4 rounded-pill">
+            <i class="bi bi-trash me-1"></i> Oui, supprimer
+        </button>
+        <a href="{% url 'admin_songs_list' %}" class="btn btn-outline-secondary px-4 rounded-pill">Annuler</a>
+    </form>
+</div>
+{% endblock %}
